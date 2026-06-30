@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЖК «Рождествено» — Дома и таунхаусы с участком</title>
+  <link href="styles/boostrap/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    /* ====== ОБЩИЕ СТИЛИ ====== */
+    :root {
+      --primary-light: #ffffff;
+      --primary-dark: #111111;
+      --accent-green: #054205;
+      --accent-green-light: #2c6a4a;
+      --text-muted: #6c6c6c;
+      --border-light: #f0f0f0;
+      --bg-soft: #fafaf9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      line-height: 1.5;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    .bg-soft {
+      background-color: var(--bg-soft);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ====== НАВИГАЦИЯ ====== */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--primary-dark) !important;
+      letter-spacing: -0.02em;
+    }
+
+    .navbar-brand img {
+      height: 32px;
+    }
+
+    .nav-link {
+      font-weight: 450;
+      color: var(--primary-dark) !important;
+      margin: 0 0.75rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-green);
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-green) !important;
+    }
+
+    .header-contact {
+      background: #f8f8f8;
+      padding: 8px 18px;
+      border-radius: 60px;
+      margin-left: 16px;
+      transition: all 0.2s;
+      border: 1px solid #eaeaea;
+    }
+
+    .header-contact:hover {
+      background: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-contact-icon {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-right: 12px;
+      line-height: 1;
+    }
+
+    .header-phone {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #111;
+      letter-spacing: -0.2px;
+    }
+
+    .header-hours {
+      font-size: 0.7rem;
+      color: #6c757d;
+    }
+
+    @media (max-width: 991.98px) {
+      .header-contact {
+        display: flex !important;
+        margin: 12px 0 0 0;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* ====== ГЕРОЙ ====== */
+    .hero {
+      padding: 200px 0 140px;
+      position: relative;
+      background: url(styles/img/black.home1.jpg) center center / cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero .house-label {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 500;
+      color: white;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .lead {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+    }
+
+    .hero .btn-custom {
+      background-color: white;
+      color: var(--primary-dark);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .hero .btn-custom:hover {
+      background-color: var(--accent-green);
+      color: white;
+    }
+
+    .hero .btn-outline-custom {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+      padding: 12px 32px;
+      border-radius: 40px;
+      transition: 0.3s;
+    }
+
+    .hero .btn-outline-custom:hover {
+      background-color: white;
+      color: var(--primary-dark);
+    }
+
+    /* ====== ФИЛЬТР ====== */
+    .filter-section {
+      background: white;
+      border-radius: 60px;
+      padding: 24px 32px;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+      margin-top: -40px;
+      position: relative;
+      z-index: 3;
+      border: 1px solid var(--border-light);
+    }
+
+    .filter-section .form-select,
+    .filter-section .form-control {
+      border-radius: 40px;
+      border: 1px solid var(--border-light);
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    .filter-section .btn-filter {
+      background: var(--accent-green);
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 30px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .filter-section .btn-filter:hover {
+      background: var(--accent-green-light);
+    }
+
+    /* ====== КАРТОЧКИ ОБЪЕКТОВ ====== */
+    .object-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0f0f0;
+    }
+
+    .object-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.12);
+      border-color: #e0e0e0;
+    }
+
+    .card-media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .object-card:hover .card-media img {
+      transform: scale(1.02);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #222;
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #4a4a4a;
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid #efefef;
+      padding-top: 18px;
+    }
+
+    .card-price {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #111;
+    }
+
+    .card-link {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #222;
+      transition: color 0.2s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .card-link:hover {
+      color: var(--accent-green);
+      border-bottom-color: var(--accent-green);
+    }
+
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .card-media:hover .image-overlay {
+      opacity: 1;
+    }
+
+    /* ====== ВИДЕО ====== */
+    .video-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    video {
+      width: 100%;
+      display: block;
+    }
+
+    /* ====== ИНФРАСТРУКТУРА ====== */
+    .infra-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid var(--border-light);
+      height: 100%;
+    }
+
+    .infra-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-green);
+    }
+
+    .infra-icon {
+      font-size: 2.2rem;
+      color: var(--accent-green);
+      margin-bottom: 1rem;
+    }
+
+    /* ====== О ЗАСТРОЙЩИКЕ ====== */
+    .developer-stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== ОТЗЫВЫ ====== */
+    .review-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      border: 1px solid var(--border-light);
+      height: 100%;
+      transition: 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    .review-card .review-author {
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    .review-card .review-text {
+      font-style: italic;
+      color: #444;
+    }
+
+    .review-card .review-rating {
+      color: #f5b342;
+      letter-spacing: 2px;
+    }
+
+    /* ====== КАЛЬКУЛЯТОР ИПОТЕКИ ====== */
+    .calculator-block {
+      background: white;
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-light);
+    }
+
+    .calculator-block .range-slider {
+      width: 100%;
+      accent-color: var(--accent-green);
+    }
+
+    .calculator-block .result-summary {
+      background: var(--bg-soft);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .result-summary .monthly-payment {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    /* ====== АКЦИИ ====== */
+    .promo-banner {
+      background: linear-gradient(135deg, #1a3a2a, #0f2a1f);
+      border-radius: 32px;
+      padding: 40px;
+      color: white;
+      text-align: center;
+    }
+
+    .promo-banner .promo-title {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .promo-banner .promo-timer {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 60px;
+      padding: 10px 30px;
+      display: inline-block;
+      margin: 20px 0;
+    }
+
+    /* ====== FAQ ====== */
+    .accordion-button:not(.collapsed) {
+      background-color: var(--bg-soft);
+      color: var(--accent-green);
+    }
+
+    .accordion-button:focus {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 0.25rem rgba(5, 66, 5, 0.25);
+    }
+
+    /* ====== БЛОГ ====== */
+    .blog-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: 0.3s;
+      border: 1px solid var(--border-light);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    .blog-card img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .blog-card .blog-content {
+      padding: 20px;
+    }
+
+    .blog-card .blog-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== КОНТАКТЫ ====== */
+    .contact-block {
+      background: white;
+      border-radius: 32px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+      height: 100%;
+    }
+
+    .contact-icon {
+      font-size: 2rem;
+      color: var(--accent-green);
+      margin-right: 1rem;
+    }
+
+    /* ====== КАРТА ====== */
+    .map-wrapper {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* ====== ПЛАВАЮЩАЯ КНОПКА ====== */
+    .floating-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      background: var(--accent-green);
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 16px 24px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px -5px rgba(5, 66, 5, 0.3);
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .floating-btn:hover {
+      background: var(--accent-green-light);
+      transform: scale(1.03);
+      color: white;
+    }
+
+    /* ====== ПРОГРЕСС-БАР ====== */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent-green);
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* ====== АНИМАЦИИ ====== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ====== ФУТЕР ====== */
+    .footer {
+      background-color: #111;
+      color: #aaa;
+      padding: 2.5rem 0;
+      font-size: 0.85rem;
+    }
+
+    .footer a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: var(--accent-green);
+    }
+
+    /* ====== АДАПТИВ ====== */
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .filter-section {
+        border-radius: 24px;
+        padding: 20px;
+        margin-top: -20px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .calculator-block {
+        padding: 24px;
+      }
+
+      .promo-banner .promo-title {
+        font-size: 1.5rem;
+      }
+
+      .promo-banner .promo-timer {
+        font-size: 1.8rem;
+        padding: 6px 20px;
+      }
+
+      .floating-btn {
+        padding: 12px 18px;
+        font-size: 0.9rem;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  
+  <div id="progress-bar"></div>
+
+  <!-- НАВИГАЦИЯ -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="styles/img/logo.svg" alt="Логотип ЖК Рождественно" height="32" class="me-2">
+        <span>ЖК «Рождествено»</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav me-3">
+          <li class="nav-item"><a class="nav-link" href="#objects">Объекты</a></li>
+          <li class="nav-item"><a class="nav-link" href="#location">О комплексе</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Услуги</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+        </ul>
+        <div class="header-contact d-none d-lg-flex align-items-center">
+          <div class="header-contact-icon">
+            <i class="bi bi-telephone-outbound-fill"></i>
+          </div>
+          <div class="header-contact-info">
+            <div class="header-phone">+7 (927) 027-70-27</div>
+            <div class="header-hours">ежедневно с 10:00 до 17:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="house-label">Готовые дома и коммерция</span>
+          <h1>Дом, где каждая деталь —<br>для вашего комфорта</h1>
+          <p class="lead">Современные дома 133 м² с землей, газом и черновой отделкой.<br>Также коммерческие помещения в
+            аренду.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#objects" class="btn btn-custom">Смотреть дома</a>
+            <a href="#contacts" class="btn btn-outline-custom">Записаться на просмотр</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- ОБЪЕКТЫ -->
+  <section id="objects" class="section-padding objects-modern">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Дома и таунхаусы с земельным участком</h2>
+        <p class="section-desc">Эксклюзивные предложения в наличии и аренда</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Таунхаус -->
+        <div class="col-md-6 col-lg-4">
+          <div class="object-card"
+            data-gallery="styles/img/tanhays.black10.jpg,styles/img/tanhays.black2.
+            jpg,styles/img/tanhays.black3.jpg,styles/img/tanhays.black4.jpg">
+            <div class="card-media gallery-trigger" style="cursor: pointer;">
+              <img src="styles/img/tanhays.black1.jpg" alt="Таунхаус 100 м²">
+              <div class="card-badge">Участок 3-4 сотки</div>
+              <div class="image-overlay"><i class="bi bi-arrows-angle-expand"></i></div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Таунхаус «Семейный»</h3>
+              <div class="card-meta">133 м²</div>
+              <p class="card-text">Черновая отделка, парковка, охраняемая территория, 
+                тераса. Готов к заселению.</p>
+              <div class="card-footer">
+                <span class="card-price">10,7 млн ₽</span>
+                <a href="main.html" class="card-link">Подробнее →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Дуплекс -->
+        <div class="col-md-6 col-lg-4">
+          <div class="object-card"
+            data-gallery="styles/img/dyplex.black1.jpg,styles/img/dyplex.black2.
+            jpg,styles/img/dyplex.black3.jpg,styles/img/dyplex.black4.jpg,styles/img/dyplex.black5.jpg">
+            <div class="card-media gallery-trigger" style="cursor: pointer;">
+              <img src="styles/img/dyplex.black1.jpg" alt="Дуплекс 140 м²">
+              <div class="card-badge">Участок 4 сотки</div>
+              <div class="image-overlay"><i class="bi bi-arrows-angle-expand"></i></div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Дуплекс «Уютный»</h3>
+              <div class="card-meta">133 м²</div>
+              <p class="card-text">Отдельные входы, терраса, газ. Премиальная планировка.</p>
+              <div class="card-footer">
+                <span class="card-price">11,7 млн ₽</span>
+                <a href="main2.html" class="card-link">Подробнее →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Торговое помещение -->
+        <div class="col-md-6 col-lg-4">
+          <div class="object-card"
+            data-gallery="styles/img/dyplex.black8.jpg,styles/img/dyplex.black9.
+            jpg,styles/img/dyplex.black10.jpg">
+            <div class="card-media gallery-trigger" style="cursor: pointer;">
+              <img src="styles/img/dyplex.black8.jpg" alt="Торговое помещение">
+              <div class="card-badge">Коммерческая недвижимость</div>
+              <div class="image-overlay"><i class="bi bi-arrows-angle-expand"></i></div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Торговое помещение</h3>
+              <div class="card-meta">от 75 м²</div>
+              <p class="card-text">Отдельный вход, витрины, санузел. Идеально под кофейню или бутик.</p>
+              <div class="card-footer">
+                <span class="card-price">65 000 ₽ / мес</span>
+                <a href="main3.html" class="card-link">Подробнее →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ЖИЛОМ КОМПЛЕКСЕ -->
+  <section id="location" class="section-padding bg-soft">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="mb-4">
+            <h2 class="display-5 fw-normal mt-2 mb-3">ЖК «Рождествено»</h2>
+            <p class="text-muted">пространство для жизни, где природа 
+              встречается с комфортом</p>
+          </div>
+          <p class="lead fw-medium">Современный комплекс в окружении 
+            соснового леса и в шаговой доступности от Волги.
+          </p>
+          <p class="text-secondary">ЖК «Рождествено» — это гармония загородной 
+            тишины и городского удобства. Закрытая
+            охраняемая территория, продуманная инфраструктура и экологичная 
+            среда создают идеальные условия для жизни
+            всей семьёй.</p>
+          <div class="row mt-4">
+            <div class="col-6">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-tree fs-5" style="color: var(--accent-green)"></i>
+                <span>Сосновый лес в 200 м</span>
+              </div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-water fs-5" style="color: var(--accent-green)"></i>
+                <span>Волга — 10 минут пешком</span>
+              </div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-shield-lock fs-5" style="color: var(--accent-green)"></i>
+                <span>Круглосуточная охрана</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-shop fs-5" style="color: var(--accent-green)"></i>
+                <span>Торговая галерея</span>
+              </div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-bicycle fs-5" style="color: var(--accent-green)"></i>
+                <span>Велосипедные маршруты</span>
+              </div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-people fs-5" style="color: var(--accent-green)"></i>
+                <span>Детский сад и зоны отдыха</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-3 text-secondary">Каждый дом в «Рождествено» спроектирован 
+            с учётом современных стандартов:
+            высокие потолки, панорамное остекление, энергоэффективные материалы.</p>
+          <a href="#objects" class="btn btn-outline-dark rounded-pill px-4 py-2 mt-2">
+            Выбрать дом <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="col-lg-6">
+          <div id="mediaSlider2" class="carousel slide" data-bs-ride="false">
+            <div class="carousel-inner rounded-4 overflow-hidden shadow-sm">
+              <div class="carousel-item active">
+                <video class="d-block w-100" controls poster="styles/img/black.home1.jpg"
+                  style="height: 420px; object-fit: cover;">
+                  <source src="styles/video/video1.mp4" type="video/mp4">
+                  Ваш браузер не поддерживает видео.
+                </video>
+              </div>
+            </div>
+          </div>
+          <p class="text-muted mt-3 text-center small">Видеообзор комплекса</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИНФРАСТРУКТУРА -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">преимущества</span>
+        <h2 class="section-title">Всё для жизни рядом с домом</h2>
+        <p class="section-desc">Продуманная среда для комфортной жизни</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="infra-card">
+            <i class="bi bi-tree infra-icon"></i>
+            <h5>Сосновый лес</h5>
+            <p>Лес в 200 м, экологичная зона для прогулок</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="infra-card">
+            <i class="bi bi-shield-lock infra-icon"></i>
+            <h5>Круглосуточная охрана</h5>
+            <p>Закрытая территория, видеонаблюдение</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="infra-card">
+            <i class="bi bi-cup-hot infra-icon"></i>
+            <h5>Супермаркеты рядом</h5>
+            <p>В шаговой доступности</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="infra-card">
+            <i class="bi bi-people infra-icon"></i>
+            <h5>Детская площадка</h5>
+            <p>Современный игровой комплекс</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ЗАСТРОЙЩИКЕ -->
+  <section class="section-padding bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">надёжность</span>
+        <h2 class="section-title">О застройщике</h2>
+        <p class="section-desc">Более 15 лет создаём комфортные пространства для жизни</p>
+      </div>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <img src="styles/img/dyplex.black4.jpg" alt="Офис застройщика" class="img-fluid rounded-4 shadow-sm">
+        </div>
+        <div class="col-lg-6">
+          <p class="lead">«Рождествено» — проект компании с чистейшей природой и безупречной репутацией.</p>
+          <p>Мы специализируемся на строительстве загородных домов премиум-класса. Каждый наш объект — это сочетание
+            современных технологий, экологичных материалов и продуманных планировок.</p>
+          <div class="developer-stats">
+            <div class="stat-item">
+              <span class="stat-number">5+</span>
+              <span class="stat-label">лет на рынке</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">15</span>
+              <span class="stat-label">сданных объектов</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">1000</span>
+              <span class="stat-label">довольных жителей</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn-dark rounded-pill px-4 py-2">Подробнее о компании</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">отзывы</span>
+        <h2 class="section-title">Что говорят наши жители</h2>
+        <p class="section-desc">Реальные истории и впечатления</p>
+      </div>
+      <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="review-card">
+                  <div class="review-rating">★★★★★</div>
+                  <p class="review-text">«Очень довольны выбором! Природа вокруг потрясающая, сосновый воздух, тишина.
+                    Дом построили качественно, все коммуникации работают отлично. Рекомендую!»</p>
+                  <div class="review-author">— Елена и Дмитрий, жильцы дуплекса</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="review-card">
+                  <div class="review-rating">★★★★★</div>
+                  <p class="review-text">«Живём уже год. Всё нравится: и соседи, и инфраструктура. Для детей — рай!
+                    Площадка супер, в школу возят автобус. Спасибо застройщику за качество.»</p>
+                  <div class="review-author">— Алексей, семья с двумя детьми</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="review-card">
+                  <div class="review-rating">★★★★★</div>
+                  <p class="review-text">«Купили таунхаус на этапе котлована. Строительство шло строго по графику,
+                    отделка выполнена аккуратно. Очень рады, что решились. Теперь здесь наш дом!»</p>
+                  <div class="review-author">— Оксана и Андрей</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="review-card">
+                  <div class="review-rating">★★★★★</div>
+                  <p class="review-text">«Волга рядом — это огромный плюс. Летом купаемся, зимой катаемся на лыжах.
+                    Устали от города — переехали сюда и ни разу не пожалели.»</p>
+                  <div class="review-author">— Мария, пенсионерка</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Предыдущий</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Следующий</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР ИПОТЕКИ 
+  <section class="section-padding bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">финансы</span>
+        <h2 class="section-title">Калькулятор ипотеки</h2>
+        <p class="section-desc">Рассчитайте ежемесячный платёж за 30 секунд</p>
+      </div>
+      <div class="calculator-block">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="mb-3">
+              <label class="fw-semibold">Сумма кредита, ₽</label>
+              <input type="range" class="range-slider" id="loanAmount" min="1000000" max="15000000" step="500000"
+                value="7000000">
+              <div class="d-flex justify-content-between text-muted small">
+                <span>1 млн</span>
+                <span id="loanAmountValue">7 000 000</span>
+                <span>15 млн</span>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="fw-semibold">Первоначальный взнос, %</label>
+              <input type="range" class="range-slider" id="downPayment" min="10" max="50" step="5" value="20">
+              <div class="d-flex justify-content-between text-muted small">
+                <span>10%</span>
+                <span id="downPaymentValue">20%</span>
+                <span>50%</span>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="fw-semibold">Срок, лет</label>
+              <input type="range" class="range-slider" id="loanTerm" min="5" max="30" step="1" value="20">
+              <div class="d-flex justify-content-between text-muted small">
+                <span>5</span>
+                <span id="loanTermValue">20</span>
+                <span>30</span>
+              </div>
+            </div>
+            <div>
+              <label class="fw-semibold">Программа</label>
+              <select class="form-select" id="mortgageProgram">
+                <option value="6">Семейная ипотека (6%)</option>
+                <option value="5" selected>IT-ипотека (5%)</option>
+                <option value="7">Сельская ипотека (7%)</option>
+                <option value="8.5">Стандартная (8.5%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="result-summary">
+              <h5>Ежемесячный платёж</h5>
+              <div class="monthly-payment" id="monthlyPayment">37 890 ₽</div>
+              <p class="text-muted small mt-2">Процентная ставка: <span id="interestRate">5%</span></p>
+              <p class="text-muted small">Полная стоимость кредита: <span id="totalCost">7 500 000 ₽</span></p>
+              <button class="btn btn-dark rounded-pill px-4 py-2 mt-3">Получить одобрение</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>-->
+
+  <!-- FAQ -->
+  <section class="bg-soft pb-5 section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag ">вопросы</span>
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+        <p class="section-desc">Ответы на главные вопросы о покупке и жизни в ЖК «Рождествено»</p>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              Какие документы нужны для покупки дома?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Паспорт, ИНН, при использовании ипотеки — документы по запросу банка. Полный пакет документов мы помогаем
+              подготовить.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              Можно ли приобрести дом в ипотеку?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Да, мы сотрудничаем со всеми крупными банками. Действуют льготные программы (семейная, IT, сельская
+              ипотека).
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              Когда можно въехать в дом?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Дома сдаются с чистовой отделкой и всеми коммуникациями. Заселение возможно сразу после подписания акта
+              приёма-передачи.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+              Какая инфраструктура есть в посёлке?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Магазины, кафе, детская площадка, спортивная зона, круглосуточная охрана, видеонаблюдение. В шаговой
+              доступности — сосновый лес и Волга.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОГ / НОВОСТИ -->
+  <!--<section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">блог</span>
+        <h2 class="section-title">Последние новости</h2>
+        <p class="section-desc">Следите за жизнью нашего посёлка</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="blog-card">
+            <img src="styles/img/blog1.jpg" alt="Новость 1">
+            <div class="blog-content">
+              <span class="blog-date">12 мая 2026</span>
+              <h5>В ЖК «Рождествено» завершено озеленение</h5>
+              <p class="text-muted small">Высажено более 200 деревьев и кустарников, обустроены газоны.</p>
+              <a href="#" class="card-link">Читать →</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="blog-card">
+            <img src="styles/img/blog2.jpg" alt="Новость 2">
+            <div class="blog-content">
+              <span class="blog-date">5 мая 2026</span>
+              <h5>Открытие детской площадки</h5>
+              <p class="text-muted small">Современный игровой комплекс уже доступен для жителей.</p>
+              <a href="#" class="card-link">Читать →</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="blog-card">
+            <img src="styles/img/blog3.jpg" alt="Новость 3">
+            <div class="blog-content">
+              <span class="blog-date">28 апреля 2026</span>
+              <h5>Старт продаж нового дуплекса</h5>
+              <p class="text-muted small">Дом с улучшенной планировкой и увеличенным участком.</p>
+              <a href="#" class="card-link">Читать →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>-->
+
+  <!-- КОНТАКТЫ И ИПОТЕКА -->
+  <section id="contacts" class="position-relative"
+    style="background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); 
+    padding: 70px 0; overflow: hidden;">
+    
+    <div class="position-absolute top-0 start-0 w-100 h-100"
+      style="background-image: repeating-linear-gradient
+      (45deg, rgba(255,255,255,0.02) 0px, rgba
+      (255,255,255,0.02) 2px, transparent 2px, transparent 8px); pointer-events: none;">
+    </div>
+
+    <div class="position-absolute top-50 end-0 translate-middle-y"
+      style="width: 1000px; height: auto; opacity: 5; pointer-events: none; 
+      transform: translateX(50%) translateY(-50%);">
+      <img src="styles/img/gerb.webp" alt="" style="width: 100%; height: auto;">
+    </div>
+
+    <div class="container position-relative">
+      <div class="row g-5">
+        <!-- Левая колонка: контактная информация -->
+        <div class="col-lg-6">
+          <div class="contact-block bg-white p-4 p-lg-5 rounded-4 shadow-lg h-100"
+            style="background: rgba(255,255,255,0.95); backdrop-filter: blur(2px);">
+            <h3 class="mb-3 fw-semibold" style="color: #2c3e2b;">Планируете переезд или покупку дома?</h3>
+            <p class="text-secondary mb-4">Получите бесплатную консультацию и подбор объектов.</p>
+            <div class="d-flex align-items-center mb-4">
+              <i class="bi bi-telephone fs-3 me-3" style="color: var(--accent-gold);"></i>
+              <div>
+                <div class="small text-muted">Звоните</div>
+                <div class="h5 mb-0 fw-medium">+7 (927) 027-70-27</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center mb-4">
+              <i class="bi bi-envelope fs-3 me-3" style="color: var(--accent-gold);"></i>
+              <div>
+                <div class="small text-muted">Почта для вопросов</div>
+                <div class="h5 mb-0 fw-medium">dom@mechta-realty.ru</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Правая колонка: ипотека и помощь -->
+        <div class="col-lg-6">
+          <div class="bg-white p-4 p-lg-5 rounded-4 shadow-lg h-100"
+            style="background: rgba(255,255,255,0.95); backdrop-filter: blur(2px);">
+            <h3 class="mb-3 fw-semibold" style="color: #2c3e2b;">Ипотека и помощь при покупке</h3>
+            <p class="text-secondary mb-4">Мы поможем оформить ипотеку
+               на самых выгодных условиях и сопроводим сделку от
+              начала до конца.</p>
+
+            <div class="mb-4">
+              <div class="d-flex align-items-start mb-3">
+                <i class="bi bi-percent fs-4 me-3" style="color: var(--accent-gold);"></i>
+                <div>
+                  <h5 class="fw-medium mb-1">Господдержка от 5%</h5>
+                  <p class="text-muted small mb-0">Семейная ипотека, 
+                    IT-ипотека, сельская ипотека — подберём оптимальную
+                    программу.</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-start mb-3">
+                <i class="bi bi-file-check fs-4 me-3" style="color: var(--accent-gold);"></i>
+                <div>
+                  <h5 class="fw-medium mb-1">Юридическое сопровождение</h5>
+                  <p class="text-muted small mb-0">Проверим документы, 
+                    застрахуем риски, подготовим договор
+                    купли-продажи.</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-start mb-3">
+                <i class="bi bi-calculator fs-4 me-3" style="color: var(--accent-gold);"></i>
+                <div>
+                  <h5 class="fw-medium mb-1">Расчёт ежемесячного платежа</h5>
+                  <p class="text-muted small mb-0">Бесплатно рассчитаем 
+                    для вас комфортную сумму кредита.</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-start">
+                <i class="bi bi-building fs-4 me-3" style="color: var(--accent-gold);"></i>
+                <div>
+                  <h5 class="fw-medium mb-1">Помощь с документами</h5>
+                  <p class="text-muted small mb-0">Соберём и подадим 
+                    документы в банк, поможем с одобрением.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-2">
+              <a href="#" class="btn btn-dark rounded-pill px-5 py-2 
+              fw-semibold" data-bs-toggle="modal"
+                data-bs-target="#contactModal" style="background: #2c3e2b; 
+                border: none;">Получить консультацию</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАРТА -->
+  <section class="section-padding bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-desc">Тольятти, село Ягодная</p>
+      </div>
+      <div class="map-wrapper" style="width: 100%; height: 400px; 
+      overflow: hidden; border-radius: 24px;">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?from=mapframe&ll=49.040108%2C53.
+          609615&mode=whatshere&whatshere%5Bpoint%5D=49.040330%2C53.609764&whatshere%5Bzoom%5D=17&z=18.2"
+          width="100%" height="100%" frameborder="0" allowfullscreen="true" style="border:0;"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer id="contacts" class="footer" style="background-color: #111; 
+  color: #ccc; padding: 60px 0 30px;">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-5">
+          <div class="d-flex align-items-center mb-3">
+            <img src="styles/img/logo-white.svg" alt="Логотип" height="32" class="me-2">
+            <span class="fw-semibold fs-4" style="color: #fff;">ЖК «Рождествено»</span>
+          </div>
+          <p class="small" style="color: #aaa !important;">Премиальные 
+            дома и таунхаусы в экологичном районе.
+            <br>Пространство для жизни, где природа встречается с комфортом.</p>
+          <p class="small mt-3" style="color: #aaa;">© 2026 Все права защищены</p>
+        </div>
+        <div class="col-md-4">
+          <h5 class="fw-semibold mb-3" style="color: #fff;">Контакты</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-telephone me-2" style="color: #fff;"></i>
+              <a href="tel:" class="text-decoration-none" style="color: #ccc;">+7 (927) 027-70-27</a>
+            </li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-envelope me-2" style="color: #fff;"></i>
+              <a href="mailto:dom@mechta-realty.ru" class="text-decoration-none"
+                style="color: #ccc;">dom@mechta-realty.ru</a>
+            </li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-geo-alt me-2" style="color: #fff;"></i>
+              <span style="color: #ccc;">Тольятти, ул. Ягодная, 15</span>
+            </li>
+          </ul>
+          <div class="mt-3">
+            <a href="#" class="me-3" style="color: #aaa; transition: 0.2s;"><i class="bi bi-whatsapp fs-5"></i></a>
+            <a href="#" class="me-3" style="color: #aaa; transition: 0.2s;"><i class="bi bi-telegram fs-5"></i></a>
+            <a href="#" style="color: #aaa; transition: 0.2s;"><i class="bi bi-vk fs-5"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-semibold mb-3" style="color: #fff;">Информация</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#objects" class="text-decoration-none" 
+              style="color: #ccc;">Объекты</a></li>
+            <li class="mb-2"><a href="#location" class="text-decoration-none" 
+              style="color: #ccc;">О комплексе</a></li>
+            <li class="mb-2"><a href="#services" class="text-decoration-none" 
+              style="color: #ccc;">Услуги</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none" 
+              style="color: #ccc;" data-bs-toggle="modal"
+                data-bs-target="#privacyModal">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="mt-4" style="border-color: #333;">
+      <div class="row mt-3">
+        <div class="col-12 text-center small" style="color: #666;">
+          * Информация на сайте не является публичной офертой. Уточняйте условия у менеджеров.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальные окна -->
+  <div class="modal fade" id="privacyModal" tabindex="-1" 
+  aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="border-radius: 28px;">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="privacyModalLabel">Политика конфиденциальности</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <h6>1. Общие положения</h6>
+          <p>Настоящая политика обработки персональных данных составлена 
+            в соответствии с требованиями Федерального
+            закона от 27.07.2006. № 152-ФЗ «О персональных данных» и 
+            определяет порядок обработки персональных данных,
+            предпринимаемые ЖК «Рождествено».</p>
+          <h6 class="mt-3">2. Основные понятия</h6>
+          <p>Автоматизированная обработка персональных данных — обрабо
+            тка с помощью средств вычислительной техники.
+            Блокирование — временное прекращение обработки. Веб-сайт — 
+            совокупность информации и программ, доступных в
+            сети интернет.</p>
+          <h6 class="mt-3">3. Цели обработки персональных данных</h6>
+          <p>Предоставление доступа к сервисам, информации и материалам 
+            сайта. Персональные данные: ФИО, email, телефон.
+            Правовые основания: ФЗ-149. Виды обработки: сбор, запись, с
+            истематизация, использование, удаление.</p>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-dark rounded-pill px-4" 
+          data-bs-dismiss="modal">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="contactModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Получить информацию</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Свяжитесь с риэлтором по номеру телефона или почте:</p>
+          <div class="d-flex align-items-center">
+            <div>
+              <div class="small text-muted">Звоните</div>
+              <div class="h6">+7 (927) 027-70-27</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center mb-4">
+            <div>
+              <div class="small text-muted">Почта для вопросов</div>
+              <div class="h6">dom@mechta-realty.ru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА ЗВОНКА -->
+  <a href="tel:" class="floating-btn" 
+  data-bs-toggle="modal" data-bs-target="#contactModal">
+    <i class="bi bi-telephone-fill"></i> Позвонить нам
+  </a>
+
+  <script src="styles/boostrap/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // === ПРОГРЕСС-БАР ===
+      const progressBar = document.getElementById('progress-bar');
+      window.addEventListener('scroll', function () {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        progressBar.style.width = progress + '%';
+      });
+
+      // === АНИМАЦИЯ ПРИ СКРОЛЛЕ ===
+      const fadeEls = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      fadeEls.forEach(el => observer.observe(el));
+
+      // === КАЛЬКУЛЯТОР ИПОТЕКИ ===
+      const loanAmount = document.getElementById('loanAmount');
+      const downPayment = document.getElementById('downPayment');
+      const loanTerm = document.getElementById('loanTerm');
+      const programSelect = document.getElementById('mortgageProgram');
+
+      const loanAmountValue = document.getElementById('loanAmountValue');
+      const downPaymentValue = document.getElementById('downPaymentValue');
+      const loanTermValue = document.getElementById('loanTermValue');
+      const monthlyPayment = document.getElementById('monthlyPayment');
+      const interestRate = document.getElementById('interestRate');
+      const totalCost = document.getElementById('totalCost');
+
+      function calcMortgage() {
+        const amount = parseInt(loanAmount.value);
+        const downPercent = parseInt(downPayment.value);
+        const termYears = parseInt(loanTerm.value);
+        const rate = parseFloat(programSelect.value) / 100;
+
+        const downPaymentSum = amount * (downPercent / 100);
+        const loanSum = amount - downPaymentSum;
+        const months = termYears * 12;
+        const monthlyRate = rate / 12;
+        const numerator = monthlyRate * Math.pow(1 + monthlyRate, months);
+        const denominator = Math.pow(1 + monthlyRate, months) - 1;
+        const payment = loanSum * (numerator / denominator);
+
+        monthlyPayment.textContent = payment.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        interestRate.textContent = (rate * 100).toFixed(1) + '%';
+        totalCost.textContent = (payment * months).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+
+        loanAmountValue.textContent = amount.toLocaleString('ru-RU');
+        downPaymentValue.textContent = downPercent + '%';
+        loanTermValue.textContent = termYears;
+      }
+
+      [loanAmount, downPayment, loanTerm, programSelect].forEach(el => {
+        el.addEventListener('input', calcMortgage);
+      });
+      calcMortgage();
+
+      // === ТАЙМЕР АКЦИИ ===
+      const promoEnd = new Date('2026-05-31T23:59:59').getTime();
+      const timerEl = document.getElementById('promoTimer');
+      function updateTimer() {
+        const now = Date.now();
+        const diff = promoEnd - now;
+        if (diff <= 0) {
+          timerEl.textContent = 'Акция завершена';
+          return;
+        }
+        const days = Math.floor(diff / (86400000));
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        timerEl.textContent = `${days}д ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+      updateTimer();
+      setInterval(updateTimer, 1000);
+
+      // === ГАЛЕРЕЯ (лайтбокс) ===
+      const triggers = document.querySelectorAll('.gallery-trigger');
+      const galleryModal = new bootstrap.Modal(document.getElementById('galleryModal'));
+      const carouselInner = document.querySelector('#galleryCarousel .carousel-inner');
+
+      triggers.forEach(trigger => {
+        trigger.addEventListener('click', function (e) {
+          const card = this.closest('.object-card');
+          const galleryData = card.getAttribute('data-gallery');
+          if (!galleryData) return;
+          const images = galleryData.split(',').map(img => img.trim());
+          carouselInner.innerHTML = '';
+          images.forEach((imgSrc, index) => {
+            const isActive = index === 0 ? 'active' : '';
+            const slideDiv = document.createElement('div');
+            slideDiv.className = `carousel-item ${isActive}`;
+            slideDiv.innerHTML = `<img src="${imgSrc}" class="d-block w-100" alt="Фото">`;
+            carouselInner.appendChild(slideDiv);
+          });
+          const prevBtn = document.querySelector('#galleryCarousel .carousel-control-prev');
+          const nextBtn = document.querySelector('#galleryCarousel .carousel-control-next');
+          if (images.length === 1) {
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+          } else {
+            prevBtn.style.display = '';
+            nextBtn.style.display = '';
+          }
+          galleryModal.show();
+        });
+      });
+
+      // === ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ ===
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+    });
+  </script>
+
+</body>
+
+</html>
